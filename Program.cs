@@ -1,7 +1,10 @@
 ﻿
-Console.WriteLine("Red Harvest");
-Console.WriteLine("A game about grain recquisitioning");
+    Menu();
 
+    void Menu()
+    {
+    Console.WriteLine("Red Harvest");
+    Console.WriteLine("A game about grain recquisitioning");
 
     Console.WriteLine("1. Start new game");
     Console.WriteLine("2. Load game");
@@ -15,7 +18,7 @@ Console.WriteLine("A game about grain recquisitioning");
          if (choice == "1")
     {
         Console.WriteLine("Starting new game...");
-        // Add logic to start a new game
+        NewGame();
     }
     else if (choice == "2")
     {
@@ -33,9 +36,40 @@ Console.WriteLine("A game about grain recquisitioning");
     }
 
     }
+}
 
-Console.Clear();
 
+
+void NewGame()
+{
+    Console.WriteLine("Russia. 1918. The revolution requires food.");
+    Console.WriteLine("You lead a group of 8 Red Army soldiers to requisition grain from a nearby village.");
+    Console.WriteLine("Press any key to continue...");
+    Console.ReadKey();
+    BaseCamp();
+}
+
+void BaseCamp()
+{
+    Console.WriteLine("You are at the base camp.");
+    Console.WriteLine("Move out? [Y/N]");
+    string choice = Console.ReadLine()?.ToUpper() ?? "";
+    if (choice == "Y")
+    {
+        NewVillage();
+    }
+    else
+    {
+        Console.WriteLine("You decide to stay at the base camp for now.");
+        BaseCamp();
+        //add save / quit logic later
+    }
+}
+
+void NewVillage()
+{
+    
+}
 
 int quotaRemaining = 100;
 int collectedFromVillage = 70;
