@@ -48,22 +48,35 @@ public void playGame()
     void BaseCamp()
 {
     Console.WriteLine("You are at the base camp.");
-    Console.WriteLine("Move out? [Y/N]");
+    Console.WriteLine("Move out? [Y] or send the day's grain to moscow and rest [N]");
     string choice = Console.ReadLine()?.ToUpper() ?? "";
     if (choice == "Y")
+    {
+        MoveOut();
+    }
+    else
+    {
+        Rest();
+        //add save / quit logic later
+    }
+}
+
+void MoveOut()
     {
         GenerateQuota();
         Console.WriteLine("Which village do you want to go to?");
         EnterVillage(Villages[Console.ReadLine() == "1" ? 0 : 1]); // This is a placeholder for village selection logic
     }
-    else
+void Rest()
     {
-        Console.WriteLine("You decide to stay at the base camp for now.");
-        BaseCamp();
-        //add save / quit logic later
+        NewDay();
     }
-}
 
+void NewDay()
+    {
+        DayNum += 1;
+        
+    }
 public void GenerateQuota()
     {
         Random rng = new Random();
