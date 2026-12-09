@@ -120,6 +120,7 @@ void EnterVillage(Village village)
         if (collectedFromVillage > 70)
         {
             Console.WriteLine("The villagers watch you leave in silence. A child cries somewhere.");
+            Console.WriteLine("Back to base [1] or travel to a neighbouring village [2]?");
         }
 
     // Exit the loop if the player chooses to leave
